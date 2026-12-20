@@ -6,6 +6,7 @@ import lettere as L
 from dati import C, COPPIE, ALTEZZE, ATELIER, DETTAGLI, OFFICINA
 TIT = json.load(open(QUI + '/titoli.json'))
 ORDINE = list(C)
+VELO = open(QUI + '/velo.html', encoding='utf-8').read()     # il foglio che la forbice taglia mentre la pagina si carica
 accessorio = lambda k: ATELIER[k][0][0] in OFFICINA     # si costruisce, non sfila
 
 
@@ -115,7 +116,7 @@ def home():
     t = open(QUI + '/home.html', encoding='utf-8').read()
     R = {'testa': testa('Erika Cusenza, fashion designer', 'Il portfolio di Erika Cusenza, fashion designer, laureanda all\'Accademia IUAD di Milano: sei collezioni da sfogliare, guardare in passerella e veder nascere pezzo per pezzo.', '#e2a73b').replace('<link rel="stylesheet" href="scrollcraft.css">', '<link rel="preload" href="assets/viola.webp" as="image" fetchpriority="high">\n<link rel="stylesheet" href="scrollcraft.css">'),
          'campionario': campionario(voci), 'coppie': '\n'.join(coppia(i, c) for i, c in enumerate(COPPIE)),
-         'fondi': ''.join(f'<i {stile(k)}></i>' for k in ORDINE),
+         'velo': VELO, 'fondi': ''.join(f'<i {stile(k)}></i>' for k in ORDINE),
          'buste': '\n'.join(f'        <button class="busta" type="button" data-i="{i}" {stile(k)}>{img("copertine/" + k, "", C[k]["alt"])}<span>{C[k]["nome"]}</span></button>' for i, k in enumerate(ORDINE)),
          'viste': '\n'.join(vista(i, k) for i, k in enumerate(ORDINE)), 'cast': cast, 'piede': piede()}
     t = re.sub(r'\[\[(\w+)\]\]', lambda m: R[m[1]], t)
@@ -177,7 +178,7 @@ def sfilata(k):
     t = open(QUI + '/sfilata.html', encoding='utf-8').read(); tieni, togli = ('officina', 'sfilata') if accessorio(k) else ('sfilata', 'officina')
     t = re.sub(rf'[ \t]*<!--{togli}-->.*?<!--/-->\n?', '', t, flags=re.S); t = re.sub(rf'[ \t]*<!--(?:{tieni}|/)-->\n?', '', t)
     R = {'testa': testa(f'{c["nome"]}, {"come nasce" if accessorio(k) else "la sfilata"} | Erika Cusenza', c['breve'].replace('"', ''), c['b'], ['sfilata.css'], (c['a'].replace('#', '%23'), c['b'].replace('#', '%23'))),
-         'stile': stile(k), 'campionario': campionario(voci_progetti(k)), 'titolo': titolo(k, 0 if k == 'water-mover' else 1), 'titolo_fondale': titolo(k, 1), 'nome': c['nome'], 'k': k,
+         'stile': stile(k), 'velo': VELO, 'campionario': campionario(voci_progetti(k)), 'titolo': titolo(k, 0 if k == 'water-mover' else 1), 'titolo_fondale': titolo(k, 1), 'nome': c['nome'], 'k': k,
          'frase': c['frase'], 'concept': c['concept'], 'fatti': ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in c['fatti']),
          'copertina': img('copertine/' + k, '', c['alt']), 'eroe': img(c['eroe'], 'con__eroe', '', 'fetchpriority="high"'),
           'atelier': atelier(k), 'fonte': 'Tavola di collezione' if k == 'raf-iuter' else 'Tavola di progetto' if accessorio(k) else 'Tavola del look',

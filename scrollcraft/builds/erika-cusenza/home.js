@@ -1,78 +1,58 @@
-/* Abbinare: lo scroll sceglie la coppia, il tempo fa il cambio. Cosi' nessun cambio puo' restare a meta'. */
-(() => {
-  const sez = $('#metodo'), coppie = $$('.coppia', sez), N = coppie.length;
-  const passo = () => (sez.offsetHeight - innerHeight) / (N + .35), cima = () => sez.offsetTop;
-  let k = 0, occupato = 0;
-  const mostra = i => { k = i; coppie.forEach((c, j) => c.classList.toggle('si', j < i)); };
-  function vai(i) {                         // un gesto, un cambio: Lenis porta la pagina al riposo successivo e ignora la rotella finche' non arriva
-    mostra(i); const mio = occupato = performance.now(), libera = () => { if (occupato === mio) { occupato = 0; guarda(); } };   // un gesto arrivato nel frattempo non va perso
-    lenis.scrollTo(cima() + i * passo(), { duration: 1.15, easing: t => 1 - (1 - t) ** 4, lock: true, force: true, onComplete: libera }); setTimeout(libera, 1500);
-  }
-  function guarda() {
-    if (occupato) return;
-    const d = (scrollY - cima()) / passo();
-    if (!tocco && Math.abs(d - k) < 1.2 && d > -.5 && d < N + .34) {
-      if (d > k + .09 && k < N) vai(k + 1); else if (d < k - .09 && k > 0) vai(k - 1);
-    } else { const i = clamp(Math.floor(d + .6), 0, N); if (i !== k) mostra(i); }      // dito o salto: si va dritti alla coppia giusta
-  }
-  if (viva) { addEventListener('load', () => $$('img', sez).forEach(i => i.decode().catch(() => { }))); lenis.on('scroll', guarda); addEventListener('resize', () => { if (k > 0 && k < N) scorri(cima() + k * passo(), { immediate: true }); }); guarda(); }
+/* Abbinare: lo scroll sceglie la coppia, il tempo fa il cambio, in avanti e all'indietro. Cosi' nessun cambio puo' restare a meta'. */
+if (viva) (() => {
+  const sez = $('#metodo'), coppie = $$('.coppia', sez).map(nastro);
+  const T = tappe(sez, coppie.length, {
+    mostra: (i, salto, da) => { if (salto) coppie.forEach((c, j) => { if (j !== i - 1 || da > i) c.subito(j < i); }); },
+    finita: k => coppie.every((c, j) => c.fermo(j < k))
+  });
+  compiti.push(dt => coppie.forEach((c, j) => c.porta(j < T.k, dt * ritmo())));
+  addEventListener('load', () => $$('img', sez).forEach(i => i.decode().catch(() => { })));
 })();
 
 /* Copertina: i piani seguono il puntatore. Stivale: i numeri sono quelli della scheda tecnica. */
 (() => {
   const misura = $('.misura span'), scarpa = $('.dis__sovrapposti'), stivale = $('.dis__stivale > div');
   if (!viva) return;
-  const tempi = new Map();
-  const ingresso = new IntersectionObserver(voci => {
-    for (const {target, isIntersecting} of voci) if (isIntersecting) {
-      tempi.set(target,performance.now());
-      ingresso.unobserve(target);
-    }
-  }, {threshold:.38});
-  for (const oggetto of [scarpa,stivale]) {
-    ingresso.observe(oggetto);
-    const tasto = oggetto === scarpa ? $('[data-ripeti="scarpa"]') : $('[data-ripeti="stivale"]');
-    tasto.onclick = () => tempi.set(oggetto,performance.now());
-  }
+  const cose = [[scarpa, 'scarpa'], [stivale, 'stivale']].map(([el, nome]) => {
+    const c = { el, t: null, vista: false }; $(`[data-ripeti="${nome}"]`).onclick = () => c.t = 0; sosta(el, () => c.vista); return c;
+  });
+  const ingresso = new IntersectionObserver(voci => voci.forEach(({ target, isIntersecting }) => { if (isIntersecting) { cose.find(c => c.el === target).t = 0; ingresso.unobserve(target); } }), { threshold: .38 });
+  cose.forEach(c => ingresso.observe(c.el));
   let px = 0, py = 0, tx = 0, ty = 0;
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
-  (function giro() {
-    for (const [oggetto,inizio] of tempi) {
-      const t = dolce((performance.now()-inizio-340)/1550);
-      if (oggetto === scarpa) {
-        scarpa.style.setProperty('--w', t*100+'%');
-        scarpa.style.setProperty('--linea', Math.sin(t*Math.PI));
-      }
+  compiti.push(dt => {
+    for (const c of cose) if (c.t !== null) {
+      c.t += dt * ritmo(); const t = dolce((c.t - 340) / 1550);
+      if (c.el === scarpa) { scarpa.style.setProperty('--w', t * 100 + '%'); scarpa.style.setProperty('--linea', Math.sin(t * Math.PI)); }
       else {
         stivale.style.setProperty('--s', t);
-        const cm = (34-19.5*t).toFixed(1).replace('.',',');
-        if (cm !== misura.textContent) misura.textContent = cm;
+        const cm = (34 - 19.5 * t).toFixed(1).replace('.', ','); if (cm !== misura.textContent) misura.textContent = cm;
       }
-      if (t === 1) tempi.delete(oggetto);
+      if (t === 1) { c.t = null; c.vista = true; }
     }
     if (scrollY < innerHeight * 1.6 && Math.abs(tx - px) + Math.abs(ty - py) > .002) { px += (tx - px) * .07; py += (ty - py) * .07; root.style.setProperty('--px', px.toFixed(3)); root.style.setProperty('--py', py.toFixed(3)); }
-    requestAnimationFrame(giro);
-  })();
+  });
 })();
 
 /* Due accessori si costruiscono da soli quando arrivano sullo schermo; fuori schermo aspettano. */
 if (viva) $$('.nasce').forEach(fascia => {
-  const palco = $('.palco', fascia); let scena, foto, t = 0, prima = 0, visto = false, partito = false, gira = 0;
-  const passo = ora => {
-    gira = 0; if (!visto || !partito) return;
-    if (scena && foto.every(i => i.complete)) { t += Math.min(60, ora - prima); scena.disegna(Math.min(t, scena.durata)); }
-    prima = ora; if (!scena || t < scena.durata) gira = requestAnimationFrame(passo);
-  }, via = () => { if (!gira) { prima = performance.now(); gira = requestAnimationFrame(passo); } };
-  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { scena = officina(palco, palco.dataset.scena); foto = $$('.opera img', palco); o.disconnect(); } }, { rootMargin: '100%' }).observe(fascia);
-  new IntersectionObserver(([e]) => { visto = e.isIntersecting; partito ||= e.intersectionRatio >= .5; via(); }, { threshold: [0, .5] }).observe(palco);
-  $('.ripeti', fascia).onclick = () => { t = 0; partito = true; via(); };
+  const palco = $('.palco', fascia); let scena, foto, t = 0, attesa = 0, visto = false, partito = false, vista = false;
+  compiti.push(dt => {
+    if (!visto || !partito || !scena || t >= scena.durata) return;
+    if (!foto.every(i => i.complete)) { attesa += dt; return; }
+    t = Math.min(scena.durata, t + dt * ritmo(5)); scena.disegna(t); vista ||= t === scena.durata;
+  });
+  sosta(palco, () => vista || attesa > 2500);          // se la rete non porta le immagini, non si resta bloccati qui
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { scena = officina(palco, palco.dataset.scena); foto = $$('.opera img', palco); o.disconnect(); } }, { rootMargin: '300%' }).observe(fascia);
+  new IntersectionObserver(([e]) => { visto = e.isIntersecting; partito ||= e.intersectionRatio >= .5; }, { threshold: [0, .5] }).observe(palco);
+  $('.ripeti', fascia).onclick = () => { t = 0; partito = true; };
 });
 
 /* Collezioni: gira da solo finche' e' sullo schermo, che si scorra o no. */
 (() => {
   const sez = $('#collezioni'), buste = $$('.busta', sez), viste = $$('.vista', sez), fondi = $$('.giro__fondi i', sez), bFerma = $('[data-ferma]', sez), com = $('.giro__comandi', sez);
   const TEMPO = 2300, N = viste.length;               // ogni moodboard resta 2,3 secondi
-  let p = 0, m = 0, t = 0, prima = 0, visto = false, fermo = !viva;
+  let p = 0, m = 0, t = 0, arrivo = 0, visto = false, fermo = !viva;
   const foto = i => $$('.quadro img', viste[i]), punti = i => $$('.punti-tempo i', viste[i]), nome = i => $('.titolo', viste[i]).getAttribute('aria-label');
   const carica = i => foto(i).forEach(f => { f.loading = 'eager'; f.decode().catch(() => { }); });   // pronte prima di entrare, cosi' il cambio non scatta
   const tinta = i => com.style.setProperty('--t', viste[i].style.getPropertyValue('--t'));
@@ -103,11 +83,8 @@ if (viva) $$('.nasce').forEach(fascia => {
   const apri = k => { const i = viste.findIndex(v => v.id === 'c-' + k); if (i < 0) return; scorri(sez.getBoundingClientRect().top + scrollY, { immediate: true }); progetto(i); segnaVoce(k); };
   $$('[data-collezione]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); apri(a.dataset.collezione); history.replaceState(null, '', a.hash); }));
   new IntersectionObserver(([e]) => { visto = e.isIntersecting; if (visto) { carica(p); carica((p + 1) % N); } }).observe(sez);
-  (function giro(ora) {
-    const dt = Math.min(100, ora - prima || 0); prima = ora;
-    if (visto && !fermo && !document.hidden) { t += dt; if (t >= TEMPO) avanti(); else segna(); }
-    requestAnimationFrame(giro);
-  })(0);
+  compiti.push(dt => { if (visto && !fermo) { t += dt; if (t >= TEMPO) avanti(); else segna(); } if (arrivo < 900 && Math.abs(sez.getBoundingClientRect().top) < 3) arrivo += dt * ritmo(); });
+  sosta(sez, () => arrivo >= 900);                     // anche chi corre si ferma un attimo davanti alle collezioni
   addEventListener('scroll', () => segnaVoce(viste[p].id.slice(2)), { passive: true });
   if (location.hash.startsWith('#c-')) { const k = location.hash.slice(3); requestAnimationFrame(() => apri(k)); addEventListener('load', () => requestAnimationFrame(() => Math.abs(sez.getBoundingClientRect().top) < innerHeight * 1.5 && apri(k))); }   // di nuovo a caricamento finito: i caratteri e l'ancora del browser spostano la pagina
   segnaVoce(viste[p].id.slice(2));

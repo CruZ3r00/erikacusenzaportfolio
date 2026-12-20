@@ -45,11 +45,8 @@ dl.con__scheda div { grid-template-columns: 1fr; gap: .1rem; }
 .suolo { position: absolute; left: calc(var(--m) * -15); bottom: 0; width: calc(var(--m) * 30); height: calc(var(--m) * 9); transform-origin: 50% 100%; transform: translate3d(0, 0, calc(var(--m) * 8)) rotateX(90deg) scale(10); background: linear-gradient(0deg, transparent 62%, rgb(0 0 0 / .16)) var(--a); }
 
 .tavola { position: absolute; left: 0; bottom: 0; width: min(92vw, var(--l)); transform-origin: 50% 100%; background: var(--carta); box-shadow: 0 0 0 1px rgb(0 0 0 / .14); visibility: hidden; }
-.tavola .intera { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 340ms; }
-.tavola.finita .intera { opacity: 1; transition-delay: 420ms; }
-.tavola i { position: absolute; background-image: var(--foto); background-repeat: no-repeat; opacity: 0; box-shadow: 0 10px 18px -8px rgb(0 0 0 / .55);
-  transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--r)) scale(1.5); transition: transform 560ms var(--sc-ease-out), opacity 140ms; }
-.tavola i.su { opacity: 1; transform: none; }
+.tavola .intera { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.tavola i { position: absolute; background-image: var(--foto); background-repeat: no-repeat; opacity: 0; box-shadow: 0 10px 18px -8px rgb(0 0 0 / .55); }
 
 .scena { opacity: 0; transition: opacity 300ms; }
 .scena.aperta { opacity: 1; }
@@ -125,9 +122,7 @@ html:not(.viva) .ora { position: relative !important; left: 0; bottom: 0; margin
 
 /* Tavolo di lavoro */
 .atelier { position: absolute; inset: 0; padding: 6svh max(7vw,3rem); display: grid; grid-template-rows: auto 1fr auto;
-  background: #f7f5ef; color: #261e1d; visibility: hidden; clip-path: inset(100% 0 0);
-  transition: clip-path .68s var(--sipario), visibility 0s .68s; }
-.atelier.si { visibility: visible; clip-path: inset(0); transition-delay: 0s; }
+  background: #f7f5ef; color: #261e1d; visibility: hidden; clip-path: inset(100% 0 0); }
 .atelier header, .atelier footer, .sfoglia { display: flex; align-items: center; justify-content: space-between; gap: .55rem; }
 .atelier header { padding-bottom: 1.4rem; border-bottom: 1px solid; text-transform: uppercase; letter-spacing: .15em; font-size: .79rem; }
 .atelier header::before { content: ""; width: 12px; height: 12px; background: var(--a); box-shadow: 12px 0 var(--b); margin-right: .9rem; }
@@ -141,8 +136,7 @@ html:not(.viva) .ora { position: relative !important; left: 0; bottom: 0; margin
 .pezzi, .dettaglio { position: relative; width: min(100%, var(--ratio) * 100cqh); aspect-ratio: var(--ratio); grid-area: 1/1; }
 .dettaglio { overflow: clip; mix-blend-mode: multiply; opacity: 0; }
 .dettaglio img { position: absolute; max-width: none; }
-.atelier.si .dettaglio { animation: cartamodello 2s .35s ease-in-out both; }
-.atelier.si [data-dettaglio]:not([data-dettaglio=""]) .traccia { animation: matita 2s 1.3s both; }
+.va .dettaglio { animation: cartamodello 2s .35s ease-in-out both; }
 @keyframes cartamodello {
   0% { opacity: 0; translate: -22% 0; clip-path: inset(0 100% 0 0); }
   35%,60% { opacity: 1; translate: 0; clip-path: inset(0); }
@@ -152,15 +146,19 @@ html:not(.viva) .ora { position: relative !important; left: 0; bottom: 0; margin
 
 .pezzi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 :is(.pezzi, .corpo) .traccia { filter: grayscale(1); }
-.atelier.si .tecnico { animation: traccia 1.25s .25s var(--sc-ease-out) both; }
-.atelier.si figcaption { animation: annota .6s .45s var(--sc-ease-out) both; }
-.atelier.si .traccia { animation: matita 3.2s .55s both; }
+/* Il modello che si compone e' una pellicola anche qui: "va" e "si" li mette nastro() in comune.js */
+.viva .atelier:not(.officina) figure:not(.si) { visibility: hidden; }
+:is(.va, .officina.si) .tecnico { animation: traccia 1.25s .25s var(--sc-ease-out) both; }
+:is(.va, .officina.si figure) figcaption { animation: annota .6s .45s var(--sc-ease-out) both; }
+.viva .pezzi .traccia { opacity: 0; }
+.va .pezzi .traccia { animation: matita 3.2s .55s both; }
+.va:not([data-dettaglio=""]) .pezzi .traccia { animation: matita 2s 1.3s both; }
 .pezzi { --taglio: 34%; --orlo: 68%; }
 [data-modello^="look"] .pezzi { --taglio: 19%; --orlo: 42%; }
 .pezzi img:nth-child(2) { clip-path: inset(0 0 calc(100% - var(--taglio)) 0); --x: 0%; --y: -9%; --attesa: 2.35s; }
 .pezzi img:nth-child(3) { clip-path: inset(calc(var(--taglio) - .1%) 0 calc(100% - var(--orlo)) 0); --x: 6%; --y: 0%; --attesa: 1.95s; }
 .pezzi img:nth-child(4) { clip-path: inset(calc(var(--orlo) - .1%) 0 0 0); --x: -4%; --y: 6%; --attesa: 1.55s; }
-.atelier.si .pezzi img:not(.traccia) { animation: assembla 1.2s var(--attesa) var(--sc-ease-out) both; }
+.va .pezzi img:not(.traccia) { animation: assembla 1.2s var(--attesa) var(--sc-ease-out) both; }
 @keyframes traccia { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes annota { from { opacity: 0; transform: translateY(10px); } }
 @keyframes matita { 0%,100% { opacity: 0; } 0% { clip-path: inset(0 0 100%); } 36%,65% { clip-path: inset(0); opacity: .8; } }
@@ -223,7 +221,6 @@ html:not(.viva) .prove figure:not([hidden]) { position: static; display: block; 
   transform-origin: left; scale: var(--indice,0) 1; transition: scale .62s var(--sc-ease-out); }
 .ora__look b { font-family: var(--sc-font-display); font-weight: 500; text-wrap: balance; }
 .ora__look span { font-size: .93rem; }
-body:has(.libro[open]) .atelier * { animation-play-state: paused !important; }
 @media (max-width: 860px) {
   .ora .sfoglia { margin-bottom: 0; }
   .ora__look span { font-size: .88rem; }

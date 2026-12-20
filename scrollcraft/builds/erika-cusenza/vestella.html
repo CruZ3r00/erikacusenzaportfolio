@@ -15,6 +15,28 @@
 <noscript><style>[data-sc-in], [data-sc-stagger] > * { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body class="passerella" style="--a:#c38248;--b:#a0bdd8;--n:#4f2708;--t:#2b1608;--na:#2b1608">
+<script>{ const n = performance.getEntriesByType('navigation')[0]; /* il foglio da tagliare c'e' quando si entra nel sito o si ricarica, non passando da una pagina all'altra */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && (n?.type === 'reload' || n?.type !== 'back_forward' && !document.referrer.startsWith(location.origin + '/'))) document.documentElement.classList.add('carica'); }</script>
+<div class="velo" aria-hidden="true">
+  <div class="velo__foglio">
+    <div class="velo__meta velo__su"><p class="velo__nome">Erika Cusenza</p></div>
+    <div class="velo__meta velo__giu"><p class="velo__nota">Tagliare lungo la linea</p></div>
+  </div>
+  <i class="velo__linea"></i>
+  <svg class="velo__forbici" viewBox="-100 -60 200 120">
+    <clipPath id="sotto"><rect x="-200" y="-200" height="400" width="225"/></clipPath>
+    <g clip-path="url(#sotto)"><g class="lama lama--sotto">
+      <path class="manico" d="M-2 2C-12-3-22-12-31-19-38-33-58-38-74-33-92-27-97-12-88-3-78 6-58 3-45-5-36-9-24-2-10 8ZM-82-12C-85-20-78-26-68-28-56-30-46-26-43-19-42-13-52-8-62-6-71-4-79-6-82-12Z"/>
+      <path class="acciaio" d="M-12 9C-8 13 0 13 8 11L99 1.2C101 .8 101-.6 99-.6L4-2.4-4-5Z"/>
+    </g></g>
+    <g class="lama lama--sopra">
+      <path class="manico" d="M-2-2C-12 3-22 11-32 17-41 30-60 41-78 39-98 36-104 21-95 10-86 0-64-1-47 4-36 7-24 2-10-8ZM-88 19C-91 26-85 32-75 33-62 34-49 27-46 18-46 12-58 9-69 9-79 10-86 13-88 19Z"/>
+      <path class="acciaio" d="M-12-9C-8-13 0-13 8-11L99-1.2C101-.8 101 .6 99 .6L4 2.4-4 5Z"/>
+      <path class="filo-lama" d="M8-6.4 92-.8"/>
+      <circle class="vite" r="4.6"/><path class="taglio-vite" d="M-2.6-2 2.6 2"/>
+    </g>
+  </svg>
+</div>
 <a class="salta" href="#passerella">Vai al progetto</a>
 
 <nav class="campionario" aria-label="Campionario, vai a">
@@ -46,7 +68,7 @@
 </section>
 
 <!-- 2. I moodboard si montano da soli, uno dopo l'altro. Poi i capi sfilano, gli accessori si costruiscono -->
-<section id="passerella" data-vivo="pin 4.4" aria-label="Moodboard e costruzione Vestella">
+<section id="passerella" data-vivo="pin 3" aria-label="Moodboard e costruzione Vestella">
   <div class="sala sc-stage" data-sc-stage>
     <i class="metro"></i>
     <div class="fondale" aria-hidden="true"><svg class="titolo titolo--vestella " viewBox="-4 -4 2101 258" role="img" aria-label="Vestella"><path style="--i:0" d="M2 6L1 8L58 146L69 168L101 247L104 248L177 78L201 20L204 11L204 7L198 6L195 9L125 178L118 199L116 202L114 202L110 198L99 174L30 9L25 6Z"/><path style="--i:1" d="M320 6L318 10L318 242L322 244L461 243L463 240L462 238L459 237L348 237L344 235L344 129L345 126L349 124L435 123L438 122L438 120L435 118L354 118L345 116L344 113L344 18L346 13L354 12L365 13L457 12L461 11L462 8L457 6Z"/><path style="--i:2" d="M646 1L631 3L615 8L606 13L596 22L588 34L583 49L582 61L584 78L587 86L594 98L610 113L674 148L685 156L695 166L700 174L703 185L703 198L701 209L695 221L686 231L674 238L658 242L637 241L618 235L602 224L592 214L587 204L585 204L581 208L578 214L582 220L587 225L599 234L610 240L632 246L659 247L678 244L692 239L701 234L712 224L720 213L724 203L726 191L726 174L723 162L715 147L706 137L688 124L645 101L623 87L612 76L607 69L604 57L604 45L607 36L612 26L618 20L624 15L633 11L646 8L656 8L669 10L678 14L686 19L694 26L704 39L707 39L712 34L713 31L709 25L700 16L688 9L675 4L665 2Z"/><path style="--i:3" d="M826 7L824 9L826 12L837 13L907 13L912 16L912 227L913 243L916 244L935 244L937 240L938 17L940 14L945 13L1017 13L1027 12L1028 7L1025 6Z"/><path style="--i:4" d="M1145 6L1144 9L1144 115L1143 120L1144 242L1148 244L1282 244L1289 243L1290 239L1287 237L1174 237L1171 236L1170 233L1170 129L1171 125L1180 123L1185 124L1260 124L1264 123L1265 120L1262 118L1185 118L1171 116L1170 112L1171 15L1173 13L1180 12L1270 13L1284 12L1286 11L1286 8L1283 6Z"/><path style="--i:5" d="M1417 6L1416 9L1416 79L1415 84L1415 199L1416 204L1416 243L1419 244L1545 244L1551 243L1552 238L1548 237L1446 237L1442 235L1441 231L1441 142L1442 137L1441 10L1440 7L1438 6Z"/><path style="--i:6" d="M1660 6L1658 10L1659 242L1662 244L1785 244L1792 243L1794 241L1794 238L1788 237L1689 237L1686 236L1684 234L1683 9L1681 6Z"/><path style="--i:7" d="M1986 0L1961 62L1914 167L1884 240L1884 243L1888 244L1891 242L1922 174L1925 170L2028 170L2032 171L2035 175L2063 243L2066 244L2090 245L2091 242L2061 167L1993 9L1989 1ZM1977 46L1981 47L1985 54L2029 159L2027 162L2017 163L1932 163L1928 161L1928 158Z"/></svg></div>

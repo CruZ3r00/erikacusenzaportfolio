@@ -213,6 +213,17 @@ Richiesta del committente: figure e accessori vengono dalle tavole dove sono rap
 - **Home.** La sneaker in alga passa dal grigio al colore sulla stessa immagine. In Abbinare il look 9 fa Triangolo e Curva. Il look 15 fa Filo e Stoffa al posto del 5, perché lì le due materie si vedono nello stesso capo.
 - `importa.py` esporta anche i look: i comandi e il loro ordine sono quelli della versione 4.
 
+## Versione 6 · Scroll regolato, animazioni al contrario, foglio da tagliare
+
+Richiesta del committente: anche scorrendo a tutta velocità si deve vedere tutto, al massimo più in fretta; tornando su le animazioni si vedono al contrario, tranne quelle degli accessori; una forbice taglia il foglio che copre la pagina mentre carica. Dove contraddice le versioni precedenti, vale questa parte.
+
+- **Velocità.** La pagina va al massimo a 1,3 schermi al secondo (`VELOCE` in `comune.js`). Chi spinge di più fa correre le animazioni: fino a 3 volte, 5 per gli accessori (`ritmo`). Vale per rotella, dito e tasti Pagina. I salti voluti (campionario, tasti Inizio e Fine, barra di scorrimento) restano immediati.
+- **Soste.** Scendendo, la pagina aspetta che finiscano sneaker, ballerina, stivale e Water Mover (`sosta`), e si ferma un attimo sulle collezioni.
+- **Tappe.** Abbinare e le pagine progetto sono file di tappe (`tappe`): un gesto, una tappa, e si riparte solo ad animazione finita. Dall'officina si esce quando tutti i modelli si sono costruiti una volta; con le frecce o con «Ferma» si esce prima. Dalla passerella si esce quando la prima uscita è arrivata davanti.
+- **Cambio di formato.** Spostando la finestra su uno schermo verticale (o girando il telefono) si resta davanti alla scena che si stava guardando (`segno` in `comune.js`).
+- **Al contrario.** Le animazioni CSS con la classe `va` sono pellicole (`nastro`): si scrive solo da dove partono, la fine è lo stile di base. Tavole, caduta e passerella sono orologi in `sfilata.js` che vanno avanti o indietro.
+- **Foglio.** `sorgenti/velo.html`, disegnato in codice. Il taglio segue le immagini caricate; dopo 8 secondi si apre comunque. C'è entrando nel sito e ricaricando, non da una pagina all'altra né con le animazioni ridotte.
+
 ## Pubblicazione
 
 Il sito va su `erika-cusenza.comfortables.eu` con `deploy/deploy.sh`, lanciato sul server: i passi della prima volta sono in cima al file. Online finiscono solo pagine, CSS, JS, `assets`, `fonts` e `licenze`. La 404 nasce da `sorgenti/404.html` con `genera.py` e usa percorsi dalla radice, perché nginx la mostra a qualunque indirizzo. Gli originali in `Lavori svolti` restano fuori da git: il repository è pubblico.

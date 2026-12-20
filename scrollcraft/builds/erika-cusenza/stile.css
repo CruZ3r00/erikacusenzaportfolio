@@ -48,6 +48,25 @@ dl.etichetta { display: grid; gap: .55rem; font-size: var(--sc-t-sm); line-heigh
 dl.etichetta div { display: grid; grid-template-columns: 5.6rem 1fr; }
 .etichetta dt { color: var(--sc-ink-soft); }  .etichetta dd { margin: 0; font-weight: 600; }
 
+/* ------------------------------------------------ velo: il foglio tagliato mentre la pagina si carica (comune.js) */
+.velo { display: none; position: fixed; inset: 0; z-index: 100; overflow: clip; color: #2b0e33; }
+.carica .velo { display: block; animation: togli-velo 0s 15s forwards; }      /* se lo script non arriva, la pagina si scopre da sola */
+.velo.via { display: block; pointer-events: none; }
+@keyframes togli-velo { to { visibility: hidden; } }
+.velo__foglio { position: absolute; inset: 0; filter: drop-shadow(0 0 9px rgb(43 14 51 / .5)); }      /* l'ombra del foglio sulla pagina */
+.velo__meta { position: absolute; inset: 0; background: #f4f3ee; background-image: repeating-linear-gradient(90deg, #bd95b440 0 1px, transparent 1px 4rem), repeating-linear-gradient(0deg, #bd95b440 0 1px, transparent 1px 4rem); transform-origin: 100% 50%; }
+.velo__su { clip-path: inset(0 0 50% 0); }  .velo__giu { clip-path: inset(50% 0 0 0); }
+.velo p { position: absolute; margin: 0; left: var(--sc-gutter); }
+.velo__nome { bottom: calc(50% + 4.5rem); font-family: var(--sc-font-display); font-variation-settings: "opsz" 26; font-size: clamp(2.6rem, 8vw, 8rem); line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
+.velo__nota { top: calc(50% + 4.5rem); font-size: 1.0625rem; font-weight: 600; }
+.velo__linea { position: absolute; left: 0; right: 0; top: 50%; margin-top: -1px; border-top: 2px dashed; clip-path: inset(-2px 0 -2px var(--fronte, 0px)); }
+.velo.via .velo__linea { display: none; }
+.velo__forbici { position: absolute; left: -100px; top: -60px; width: 200px; height: 120px; overflow: visible; transform: translate(-200px, 50vh); transform-origin: 100px 60px; filter: drop-shadow(1px 2px 1.5px rgb(43 14 51 / .35)); }
+.manico { fill: #8a1f86; fill-rule: evenodd; }  .lama--sopra .manico { fill: #a32a9e; }
+.acciaio { fill: #8f8c9c; }  .lama--sopra .acciaio { fill: #c9c7d2; }
+.filo-lama { fill: none; stroke: #f7f6fb; stroke-width: 1.2; }  .vite { fill: #e2a73b; }  .taglio-vite { stroke: #2b0e33; stroke-width: 1.1; }
+.carica :is(.con *, .cop *) { animation-play-state: paused !important; }      /* le entrate partono quando il foglio si apre */
+
 /* ------------------------------------------------ campionario (navigazione) */
 .campionario { position: fixed; z-index: var(--sc-z-chrome); right: 0; top: 50%; translate: 0 -50%; }
 .campionario ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
@@ -141,44 +160,45 @@ dl.etichetta div { display: grid; grid-template-columns: 5.6rem 1fr; }
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='24'%3E%3Cpath d='M5 5l16 14M21 5L5 19' stroke='%23000' stroke-opacity='.4' stroke-width='3.4' stroke-linecap='round' transform='translate(1 2)'/%3E%3Cpath d='M5 5l16 14M21 5L5 19' stroke='%23e2a73b' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 26px 24px repeat-y; }
 .cucitura--giu { top: auto; bottom: 0; height: calc(51svh - var(--o) / 2); }
 
-.viva .meta { transition: transform 620ms var(--sipario); }
-.viva .meta--a { transform: translate3d(-101%, 0, 0); }  .viva .meta--b { transform: translate3d(101%, 0, 0); }
-.viva .coppia { visibility: hidden; transition: visibility 0s 640ms; }
-.viva .coppia.si { visibility: visible; transition-delay: 0s; }
-.viva .coppia.si .meta { transform: none; transition-duration: 860ms; }
-.viva .coppia.si .oggetto { animation: scatto 520ms 820ms var(--sc-ease-out); }
+/* Il cambio e' una pellicola: "va" c'e' solo mentre gira e comune.js (nastro) la porta avanti o indietro.
+   Qui sotto si scrive solo da dove si parte, perche' la fine e' lo stile di base. */
+.viva .coppia { visibility: hidden; }  .viva .coppia.si { visibility: visible; }
+.meta { --cx: -101%; --cy: 0; }  .meta--b { --cx: 101%; }
+.va .meta { animation: chiude 860ms var(--sipario) both; }
+.va .oggetto { animation: scatto 520ms 820ms var(--sc-ease-out) both; }
+.va :is(.frase, .dida) { animation: appare 420ms 620ms ease both; }
+@keyframes chiude { from { transform: translate3d(var(--cx), var(--cy), 0); } }
 @keyframes scatto { 0% { scale: 1; } 30% { scale: 1.035; } 100% { scale: 1; } }
-.viva .coppia :is(.frase, .dida) { opacity: 0; }
-.viva .coppia.si :is(.frase, .dida) { opacity: 1; transition: opacity 420ms 620ms; }
+@keyframes appare { from { opacity: 0; } }
 
 /* colori: ogni nome esce dalla cucitura e si posa sul colore dell'altro */
 .coppia--colori .meta--a { --verso: 1; }  .coppia--colori .meta--b { --verso: -1; }
-.viva .coppia--colori .parola span span { transform: translate3d(calc(var(--verso) * 46vw), 0, 0) skewX(calc(var(--verso) * 16deg)); }
-.viva .coppia--colori.si .parola span span { transform: none; transition: transform 900ms var(--sc-ease-out); }
-.viva .coppia--colori.si .meta--a .parola span span { transition-delay: calc(700ms + var(--i) * 46ms); }
-.viva .coppia--colori.si .meta--b .parola span span { transition-delay: calc(700ms + var(--r) * 46ms); }
+.coppia--colori .parola { --lx: calc(var(--verso) * 46vw); --ly: 0; --ls: calc(var(--verso) * 16deg); }
+.va .parola span span { animation: esce 900ms calc(700ms + var(--i) * 46ms) var(--sc-ease-out) both; }
+.va .meta--b .parola span span { animation-delay: calc(700ms + var(--r) * 46ms); }
+@keyframes esce { from { transform: translate3d(var(--lx), var(--ly), 0) skewX(var(--ls)); } }
 
 /* forme: i dischi rotolano, i cilindri girano, i triangoli si aprono, la curva si scrive */
 .pezzo, .gira { transform-box: fill-box; transform-origin: 50% 50%; }
-.viva .cerchi .pezzo { transform: translateX(-680px) rotate(-470deg); }
-.viva .si .cerchi .pezzo { transform: none; transition: transform 1050ms calc(620ms + (6 - var(--i)) * 60ms) var(--sc-ease-out); }
-.viva .cilindri .pezzo { transform: translateY(260px); }
-.viva .cilindri .gira { transform: translateX(-34px) scaleX(0); }
-.viva .si .cilindri .pezzo { transform: none; transition: transform 620ms calc(640ms + var(--i) * 55ms) var(--molla); }
-.viva .si .cilindri .gira { transform: none; transition: transform 620ms calc(1000ms + var(--i) * 70ms) var(--sc-ease-out); }
-.viva .triangoli .pezzo { transform: scaleY(0); }  .triangoli .su { transform-origin: 50% 100%; }  .triangoli .giu { transform-origin: 50% 0; }
-.viva .si .triangoli .pezzo { transform: none; transition: transform 460ms calc(660ms + var(--i) * 75ms) var(--molla); }
+.triangoli .su { transform-origin: 50% 100%; }  .triangoli .giu { transform-origin: 50% 0; }
 .tratto { stroke-dasharray: 1; }
-.viva .tratto { stroke-dashoffset: 1; opacity: 0; }
-.viva .si .tratto { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 1500ms 700ms cubic-bezier(.5, .05, .3, 1), opacity 0s 700ms; }
+.va .cerchi .pezzo { animation: rotola 1050ms calc(620ms + (6 - var(--i)) * 60ms) var(--sc-ease-out) both; }
+.va .cilindri .pezzo { animation: cresce 620ms calc(640ms + var(--i) * 55ms) var(--molla) both; }
+.va .cilindri .gira { animation: girotondo 620ms calc(1000ms + var(--i) * 70ms) var(--sc-ease-out) both; }
+.va .triangoli .pezzo { animation: apre 460ms calc(660ms + var(--i) * 75ms) var(--molla) both; }
+.va .tratto { animation: scrive 1500ms 700ms cubic-bezier(.5, .05, .3, 1) both, appare 1ms 700ms both; }
+@keyframes rotola { from { transform: translateX(-680px) rotate(-470deg); } }
+@keyframes cresce { from { transform: translateY(260px); } }
+@keyframes girotondo { from { transform: translateX(-34px) scaleX(0); } }
+@keyframes apre { from { transform: scaleY(0); } }
+@keyframes scrive { from { stroke-dashoffset: 1; } }
 
 /* materiali: le lettere si appoggiano, poi il filo le cuce */
-.viva .cucite .pezzo { opacity: 0; transform: translateY(-34px) rotate(calc((var(--i) - 2) * 5deg)) scale(1.22); }
-.viva .si .cucite .pezzo { opacity: 1; transform: none; transition: transform 480ms calc(640ms + var(--i) * 80ms) var(--sc-ease-out), opacity 120ms calc(640ms + var(--i) * 80ms); }
-.viva .cucite .ago { stroke-dashoffset: 1; }
-.viva .si .cucite .ago { stroke-dashoffset: 0; transition: stroke-dashoffset 1100ms calc(1000ms + var(--i) * 120ms) linear; }
-.viva .cucitura { clip-path: inset(0 0 100% 0); }
-.viva .si .cucitura { clip-path: inset(0); transition: clip-path 900ms 820ms steps(14); }
+.va .cucite .pezzo { animation: appoggia 480ms calc(640ms + var(--i) * 80ms) var(--sc-ease-out) both, appare 120ms calc(640ms + var(--i) * 80ms) both; }
+.va .cucite .ago { animation: scrive 1100ms calc(1000ms + var(--i) * 120ms) linear both; }
+.va .cucitura { animation: cuce 900ms 820ms steps(14) both; }
+@keyframes appoggia { from { transform: translateY(-34px) rotate(calc((var(--i) - 2) * 5deg)) scale(1.22); } }
+@keyframes cuce { from { clip-path: var(--filo, inset(0 0 100% 0)); } to { clip-path: inset(0); } }
 
 /* ferma: una doppia pagina dopo l'altra */
 html:not(.viva) .met { position: static; height: auto; }
@@ -332,7 +352,7 @@ html:has(.libro[open]) { overflow: hidden; }
   /* sul telefono le due meta' si chiudono dall'alto e dal basso: le parole hanno tutta la larghezza */
   .meta { inset-inline: 0; inset-block: auto; width: auto; height: 50.05%; }
   .meta--a { top: 0; }  .meta--b { bottom: 0; }
-  .viva .meta--a { transform: translate3d(0, -101%, 0); }  .viva .meta--b { transform: translate3d(0, 101%, 0); }
+  .meta { --cx: 0; --cy: -101%; }  .meta--b { --cy: 101%; }
   .oggetto, .coppia--piede .oggetto { height: min(calc(var(--o) * .68), 43svh); bottom: auto; }
   .meta--a .oggetto, .coppia--piede .meta--a .oggetto { left: 50%; top: 100%; translate: -50% -50%; }  .meta--b .oggetto, .coppia--piede .meta--b .oggetto { left: 50%; top: 0; translate: -50% -50%; }
   .coppia--piede .oggetto { height: 47svh; }
@@ -348,10 +368,10 @@ html:has(.libro[open]) { overflow: hidden; }
   .coppia--materiali.coppia--piede .meta--b .parola--segno { bottom: 9svh; }
   .frase { top: 7svh; left: var(--sc-gutter); right: var(--sc-gutter); width: auto; font-size: 1.25rem; text-align: center; }
   .dida { top: auto; bottom: 1.6svh; left: 0; right: 0; text-align: center; font-weight: 500; }  .coppia--materiali .dida { width: fit-content; margin: 0 auto; padding: .1rem .6rem; }
-  .viva .coppia--colori .parola span span { transform: translate3d(0, calc(var(--verso) * 40svh), 0); }
+  .coppia--colori .parola { --lx: 0; --ly: calc(var(--verso) * 40svh); --ls: 0deg; }
   .cucitura { left: 0; translate: 0 -50%; top: 50%; bottom: auto; height: 26px; width: 22vw; background-repeat: repeat-x; background-size: 24px 26px; }
   .cucitura--giu { left: auto; right: 0; }
-  .viva .cucitura { clip-path: inset(0 100% 0 0); }
+  .cucitura { --filo: inset(0 100% 0 0); }
 
   .dis { display: block; }
   .nasce, .nasce--destra { grid-template: 58svh auto / 100%; min-height: 0; margin-top: var(--sc-8); }

@@ -1,12 +1,13 @@
-/* Pagina progetto. Lo scroll chiama la tavola, poi i pezzi si appoggiano da soli, a tempo, fino all'ultimo.
-   I capi: le tre tavole cadono a domino, diventano la passerella, e la sfilata va avanti da sola a tempo.
-   Gli accessori: niente passerella, si arriva all'officina e ogni modello si costruisce (officina.js). */
+/* Pagina progetto: una fila di tappe (comune.js). Ogni gesto chiama la successiva e la pagina aspetta che sia finita.
+   Le tre tavole si montano un pezzo alla volta, poi c'e' il tavolo di lavoro. I capi: il modello si compone, le tavole cadono a domino
+   e diventano la passerella, dove la sfilata va avanti da sola. Gli accessori si fermano all'officina (officina.js).
+   Tornando su tutto si riavvolge, tranne gli accessori. Ogni stato e' un orologio che va avanti o indietro: niente resta a meta'. */
 (() => {
   const sez = $('#passerella'), ora = $('.ora', sez), dida = $('.dida-tavola', sez), scena = $('.scena', sez), ferma = $('[data-ferma]', sez);
   if (!viva) return;
-  const [PASSO, BANCO, GIU] = ora ? [.20, .60, .81] : [.24, .72, 2];         // senza sfilata le tavole non cadono
-  const CAMMINA = 5800, POSA = 1900, VIA = 1600, VITA = CAMMINA + POSA + VIA, MONTA = 2400;
-  const tavole = $$('.tavola', sez).map(el => ({ el, pezzi: $$('i', el), dep: 0, cad: 0, arr: 0, mon: 0 })), U = tavole.length - 1; tavole[0].arr = 1;
+  const BANCO = 3, GIU = 4;                                                  // le tappe dopo le tre tavole
+  const CAMMINA = 5800, POSA = 1900, VIA = 1600, VITA = CAMMINA + POSA + VIA, MONTA = 2400, FINE = MONTA + 340;      // alla fine la tavola intera copre i pezzi
+  const tavole = $$('.tavola', sez).map(el => ({ el, pezzi: $$('i', el), intera: $('.intera', el), dep: 0, cad: 0, arr: 0, mon: 0, era: -1 })), U = tavole.length - 1; tavole[0].arr = 1;
   tavole.forEach(t => t.pezzi.forEach((e, i) => {                            // arrivano dal lato a cui sono piu' vicini
     const x = parseFloat(e.style.left) + parseFloat(e.style.width) / 2 - 50, y = parseFloat(e.style.top) + parseFloat(e.style.height) / 2 - 50, d = Math.hypot(x, y) || 1;
     e.style.setProperty('--dx', `${x / d * 46}vw`); e.style.setProperty('--dy', `${y / d * 44 - 8}svh`); e.style.setProperty('--r', `${(i * 47 % 50) - 25}deg`);
@@ -14,8 +15,9 @@
   const figs = $$('.fig', sez).map((el, i) => ({ el, i, lato: i%2 ? 1 : -1, img: $('img', el), ...el.dataset }));
   const ogni = 6600, giro = ogni * figs.length;
   const atelier = $('.atelier'), prove = $$('figure', atelier), libro = $('.libro');
-  let m = 1, L = 7, mezza = 8, centro = 0, att = -1, giu = false, aperta = false, ts = 0, prima = 0, fermo = false, visto = false, chi = null;
-  let prova = 0, tempo = 0, alBanco = false, pausa = false, vistoBanco = false, partenza = 0, inizio = 0;
+  let m = 1, L = 7, mezza = 8, centro = 0, att = -1, aperta = false, ts = 0, fermo = false, visto = false, chi = null, uChi = 0, partenza = 0, inizio = 0, riavvolge = 0;
+  let prova = 0, tempo = 0, alBanco = false, b = 0, pausa = false, costruito = false, pronto = false, attesa = 0;      // b: quanto il tavolo di lavoro copre la scena
+  const nastri = ora ? prove.map(nastro) : [], visti = new Set();            // capi: pellicole che si riavvolgono. Accessori: quali si sono gia' visti nascere
   const pausaBanco = $('[data-pausa]');
   if (prove.length === 1) {
     $$('[data-passo], .numero',atelier).forEach(b => b.hidden = true);
@@ -49,18 +51,19 @@
     const palco = $('.palco', f); $('img', f).loading = 'eager';
     return f.scena ??= { ...officina(palco, f.dataset.modello), foto: $$('.opera img', palco), passi: $$('.passi li', f) };
   }
-  function costruzione(dt) {
-    const s = prove[prova].scena; if (!s.foto.every(i => i.complete)) return;
-    if (!pausa) tempo += dt;
+  function costruzione(dt, vero) {
+    const s = prove[prova].scena; if (!s.foto.every(i => i.complete)) { attesa += vero; return; }
+    attesa = 0; if (!pausa) tempo += dt;
     s.disegna(Math.min(tempo, s.durata));
     const qui = s.passi.findLastIndex(p => tempo >= p.dataset.da);
     s.passi.forEach((p, i) => { p.classList.toggle('fatto', i < qui); p.classList.toggle('qui', i === qui); });
     if (tempo > s.durata / 2) prepara(prove[(prova + 1) % prove.length]);
+    if (tempo >= s.durata) visti.add(prova);
     if (tempo > s.durata + 900 && !pausa && prove.length > 1) mostraProva(prova + 1);
   }
 
   function mostraProva(i) {
-    prova = (i + prove.length) % prove.length; tempo = 0;
+    prova = (i + prove.length) % prove.length; tempo = 0; pronto = true; nastri.forEach(n => n.subito(false));
     const attuale = prove[prova];
     prove.forEach(e => e.hidden = e !== attuale);
     $('[data-libro]', atelier).dataset.pagina = attuale.dataset.pagina;
@@ -89,10 +92,9 @@
       }
       attuale.append(area);
     }
-    // Ripete anche il modello unico.
-    attuale.getAnimations({subtree:true}).forEach(a => a.currentTime = 0);
+    $$('img', attuale).forEach(i => i.decode().catch(() => { }));             // pronte quando la pellicola parte
   }
-  $$('[data-passo]',atelier).forEach(b => b.onclick = () => mostraProva(prova + Number(b.dataset.passo)));
+  $$('[data-passo]',atelier).forEach(b => b.onclick = () => { visti.add(prova); mostraProva(prova + Number(b.dataset.passo)); });
   pausaBanco.onclick = () => {
     if (prove.length === 1) { mostraProva(0); return; }
     pausa = !pausa;
@@ -100,51 +102,63 @@
     pausaBanco.textContent = pausa ? 'Riparti' : 'Ferma';
   };
   if (ora) {
-    $('[data-sfila]').onclick = () => {
-      vistoBanco = true;
-      partenza = figs.findIndex(g => g.file === prove[prova].dataset.modello);
-      scorri(cima()+corsa()*.9, {duration:.85});
-    };
-    $('[data-costruisci]').onclick = () => {
-      mostraProva(Math.max(0,prove.findIndex(e => e.dataset.modello === chi?.file)));
-      scorri(cima()+corsa()*.70, {duration:.8});
-    };
+    $('[data-sfila]').onclick = () => { partenza = figs.findIndex(g => g.file === prove[prova].dataset.modello); T.vai(GIU); };
+    $('[data-costruisci]').onclick = () => { mostraProva(Math.max(0, prove.findIndex(e => e.dataset.modello === chi?.file))); T.vai(BANCO); };
     $$('[data-passo]',ora).forEach(b => b.onclick = () => {
       const i = ((chi?.i || 0) + Number(b.dataset.passo) + figs.length) % figs.length;
       inizio = i*ogni; ts = inizio + CAMMINA + 180; chi = null; sfila();
     });
   }
 
-  function costruisci(p) {
-    const n = clamp(Math.floor(p / PASSO + .0001), 0, U);
-    giu = p >= GIU && vistoBanco;
-    const banco = p >= BANCO && !giu && tavole[U].mon === 1;   // il tavolo di lavoro non copre una tavola a meta'
-    if (banco !== alBanco) {
-      alBanco = banco; atelier.classList.toggle('si',banco);
-      if (banco) mostraProva(prova);
-    }
-    if (!ora && p > .3) prepara(prove[prova]);
-    tavole.forEach((t, j) => t.qui = j <= n);
-    if (n !== att) { att = n; dida.textContent = tavole[n].el.dataset.nome; }
-  }
+  const verso = (v, a, passo) => v < a ? Math.min(a, v + passo) : Math.max(a, v - passo);
 
-  function muovi(dt) {
-    const verso = (v, a, passo) => v < a ? Math.min(a, v + passo) : Math.max(a, v - passo);
+  // i pezzi di una tavola al momento t.mon
+  function componi(t) {
+    if (t.era === t.mon) return; t.era = t.mon; t.el.classList.toggle('finita', t.mon === FINE); t.intera.style.opacity = clamp((t.mon - MONTA) / 340);
+    t.pezzi.forEach((e, i) => {
+      const k = clamp((t.mon - i / t.pezzi.length * .8 * MONTA) / 560), q = (1 - k) ** 3;
+      e.style.opacity = clamp(k * 4); e.style.transform = `translate3d(calc(var(--dx) * ${q}), calc(var(--dy) * ${q}), 0) rotate(calc(var(--r) * ${q})) scale(${1 + .5 * q})`;
+    });
+  }
+  function tavolato(dt) {
+    const k = T.k, giu = k === GIU && b < .4;
+    const n = Math.max(0, tavole.findLastIndex((t, j) => j <= k || t.mon > 0));      // quella davanti
     tavole.forEach((t, j) => {
-      const k = Math.max(0, att - j);
-      t.arr = verso(t.arr, t.qui ? 1 : 0, dt / 620); t.dep = verso(t.dep, k, dt / 620);
-      t.cad = verso(t.cad, giu && (j === U || tavole[j + 1].cad > .72) ? 1 : 0, dt / (giu ? 780 : 620));
-      const posata = t.arr === 1 && (j || scrollY > cima() - innerHeight * .4), mon = !t.arr ? 0 : posata ? Math.min(1, t.mon + dt / MONTA) : t.mon;
-      if (mon !== t.mon) {
-        t.mon = mon; t.el.classList.toggle('finita', mon === 1); if (mon === 1) pr = -1;
-        t.pezzi.forEach((e, i) => e.classList.toggle('su', mon > i / t.pezzi.length * .8));
-      }
+      if (j <= k) { t.arr = verso(t.arr, 1, dt / 620); if (t.arr === 1) t.mon = Math.min(FINE, t.mon + dt); }
+      else if (!b) { t.mon = Math.max(0, t.mon - dt); if (j && !t.mon) t.arr = verso(t.arr, 0, dt / 620); }                // al contrario: prima si smonta, poi risale
+      t.dep = verso(t.dep, Math.max(0, n - j), dt / 620);
+      if (giu ? j === U || tavole[j + 1].cad > .72 : !aperta && (!j || tavole[j - 1].cad < .28)) t.cad = verso(t.cad, giu ? 1 : 0, dt / 780);
+      componi(t);
       const e = 1 - (1 - t.arr) ** 3, z = Math.floor(t.dep) + dolce(t.dep % 1);
       t.el.style.visibility = t.arr ? 'visible' : 'hidden';
       t.el.style.transform = `translate3d(-50%, ${-(1 - e) * 120}svh, ${-z * L * m}px) rotateX(${(90 * t.cad ** 2.2).toFixed(2)}deg)`;
     });
-    const ap = giu && tavole[0].cad === 1;
-    if (ap !== aperta) { aperta = ap; scena.classList.toggle('aperta', ap); ora.classList.toggle('si', ap); if (ap) { inizio = partenza*ogni; ts = inizio + (fermo ? CAMMINA : 200); partenza = 0; chi = null; } }
+    if (n !== att) { att = n; dida.textContent = tavole[n].el.dataset.nome; }
+  }
+
+  function banco(dt, vero) {
+    const k = T.k, vuole = k === BANCO && tavole[U].mon === FINE && !aperta && tavole.every(t => !t.cad);      // non copre una tavola a meta'
+    if (k > 0 && !pronto) { pronto = true; if (ora) mostraProva(prova); else prepara(prove[prova]); }
+    if (vuole && !alBanco) { alBanco = true; if (!ora) mostraProva(prova); }
+    if (!vuole && alBanco && (!ora || k > BANCO || nastri[prova].porta(false, dt))) { alBanco = false; if (k < BANCO) costruito = false; }
+    const era = b; b = verso(b, alBanco ? 1 : 0, dt / 680);
+    if (b !== era) { atelier.classList.toggle('si', alBanco); atelier.style.visibility = b ? 'visible' : 'hidden'; atelier.style.clipPath = `inset(${(1 - dolce(b)) * 100}% 0 0)`; }
+    if (!alBanco || !vuole || libro.open) return;
+    if (!ora) costruzione(vero * ritmo(5), vero);
+    else if (nastri[prova].porta(true, dt)) { costruito = true; tempo += dt; if (tempo >= 1850 && !pausa && prove.length > 1) mostraProva(prova + 1); }
+  }
+
+  function apri(si) { aperta = si; riavvolge = 0; scena.classList.toggle('aperta', si); ora.classList.toggle('si', si); if (si) { inizio = partenza * ogni; ts = inizio + (fermo ? CAMMINA : 200); partenza = 0; chi = null; } }
+  function passerella(dt) {
+    const giu = T.k === GIU;
+    if (giu && !aperta && tavole[0].cad === 1) apri(true);
+    if (!aperta || libro.open) return;
+    if (giu) { riavvolge = 0; if (!fermo) ts += dt; }
+    else {                                                                   // chi e' davanti torna in fondo, poi la passerella si chiude
+      if (!riavvolge) { const u = uChi > CAMMINA + 640 && uChi < CAMMINA + POSA ? CAMMINA + 640 : Math.max(uChi, 1); ts += u - uChi; inizio = ts - u; riavvolge = u / 1300; }
+      ts = Math.max(inizio, ts - dt * riavvolge); if (ts === inizio) apri(false);
+    }
+    if (!giu || !fermo || !chi) sfila();
   }
 
   function sfila() {
@@ -172,6 +186,7 @@
       }
       if (via < .23 && (!davanti || u > davanti.u)) davanti = {g,u};
     });
+    if (davanti) uChi = davanti.u;
     if (davanti && davanti.g !== chi) {
       chi = davanti.g;
       $('.ora__look b', ora).textContent = $('figcaption b', chi.el).textContent;
@@ -186,33 +201,23 @@
   function misure() {
     m = $('.metro', sez).offsetWidth / 10; mezza = innerWidth / 2 / m; centro = innerWidth > 860 ? .7 : 0; L = tavole[U].el.offsetHeight / m;
   }
-  const cima = () => sez.offsetTop, corsa = () => sez.offsetHeight - innerHeight;
-  const posto = () => clamp((scrollY - cima()) / corsa());
-  let eraGiu = false, pr = -1;
-  function legge() {
-    const p = posto(); if (p === pr) return; const salto = Math.abs(p - pr) > .12; pr = p; costruisci(p);
-    const soglia = p >= GIU;
-    if (soglia !== eraGiu) { eraGiu = soglia; if (!tocco && !salto) lenis.scrollTo(cima() + corsa() * (soglia ? .90 : .70), { duration: soglia ? 1.6 : .9, lock: true, force: true }); }   // la caduta si vede tutta: la rotella aspetta
-  }
+  const quiete = k => !b && !aperta && tavole.every((t, j) => j <= k ? t.mon === FINE && !t.cad && t.dep === k - j : !t.mon && (!j || !t.arr));
+  const T = tappe(sez, ora ? GIU : BANCO, {
+    prima: -1,
+    mostra(i, salto, da) {
+      if (!salto) return;
+      const giu = i > da, n = Math.min(i, U);
+      tavole.forEach((t, j) => { if (!giu || j !== i) { t.mon = j <= n ? FINE : 0; t.arr = j <= n || !j ? 1 : 0; t.dep = Math.max(0, n - j); } if (i < GIU) t.cad = 0; });      // scendendo, quella dove si arriva si monta
+      if (i < BANCO) { alBanco = costruito = false; b = .001; nastri.forEach(n => n.subito(false)); }
+      if (i < GIU && aperta) { apri(false); sfila(); }
+    },
+    finita: (k, v) => k < BANCO ? quiete(k) : k === BANCO ? alBanco && b === 1 && (v < 0 || (ora ? costruito : pausa || attesa > 2500 || visti.size === prove.length))
+      : aperta && (v < 0 || fermo || ts - inizio >= CAMMINA)                 // almeno la prima uscita arriva davanti
+  });
   ferma?.addEventListener('click', () => { fermo = !fermo; ferma.setAttribute('aria-pressed', fermo); ferma.textContent = fermo ? 'Riparti' : 'Ferma'; });
   new IntersectionObserver(([e]) => visto = e.isIntersecting).observe(sez);
-  misure(); addEventListener('resize', misure); legge();
-  (function ciclo(t) {
-    const dt = Math.min(60, t - prima || 0); prima = t;
-    if (visto) {
-      legge(); muovi(dt);
-      if (!document.hidden && !libro.open) {
-        if (alBanco && !ora) costruzione(dt);
-        else if (alBanco) {
-          tempo += dt;
-          if (!vistoBanco && tempo >= 3650) { vistoBanco = true; pr = -1; }
-          if (tempo >= 5600 && !pausa && prove.length > 1) mostraProva(prova+1);
-        }
-        if (aperta && !fermo) ts += dt;
-      }
-      if (aperta && !libro.open && (!fermo || !chi)) sfila(); }
-    requestAnimationFrame(ciclo);
-  })(0);
+  misure(); addEventListener('resize', misure);
+  compiti.push(vero => { if (!visto) return; const dt = vero * ritmo(); tavolato(dt); banco(dt, vero); if (ora) passerella(dt); });
   // prepara le prossime uscite prima che servano
   addEventListener('scroll', () => figs.slice(0, 4).forEach(pronta), { once: true, passive: true });
 })();

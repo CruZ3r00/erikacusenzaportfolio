@@ -15,6 +15,28 @@
 <noscript><style>[data-sc-in], [data-sc-stagger] > * { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body class="passerella" style="--a:#c8141a;--b:#e4e0da;--n:#161417;--t:#161417;--na:#fff4f0">
+<script>{ const n = performance.getEntriesByType('navigation')[0]; /* il foglio da tagliare c'e' quando si entra nel sito o si ricarica, non passando da una pagina all'altra */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && (n?.type === 'reload' || n?.type !== 'back_forward' && !document.referrer.startsWith(location.origin + '/'))) document.documentElement.classList.add('carica'); }</script>
+<div class="velo" aria-hidden="true">
+  <div class="velo__foglio">
+    <div class="velo__meta velo__su"><p class="velo__nome">Erika Cusenza</p></div>
+    <div class="velo__meta velo__giu"><p class="velo__nota">Tagliare lungo la linea</p></div>
+  </div>
+  <i class="velo__linea"></i>
+  <svg class="velo__forbici" viewBox="-100 -60 200 120">
+    <clipPath id="sotto"><rect x="-200" y="-200" height="400" width="225"/></clipPath>
+    <g clip-path="url(#sotto)"><g class="lama lama--sotto">
+      <path class="manico" d="M-2 2C-12-3-22-12-31-19-38-33-58-38-74-33-92-27-97-12-88-3-78 6-58 3-45-5-36-9-24-2-10 8ZM-82-12C-85-20-78-26-68-28-56-30-46-26-43-19-42-13-52-8-62-6-71-4-79-6-82-12Z"/>
+      <path class="acciaio" d="M-12 9C-8 13 0 13 8 11L99 1.2C101 .8 101-.6 99-.6L4-2.4-4-5Z"/>
+    </g></g>
+    <g class="lama lama--sopra">
+      <path class="manico" d="M-2-2C-12 3-22 11-32 17-41 30-60 41-78 39-98 36-104 21-95 10-86 0-64-1-47 4-36 7-24 2-10-8ZM-88 19C-91 26-85 32-75 33-62 34-49 27-46 18-46 12-58 9-69 9-79 10-86 13-88 19Z"/>
+      <path class="acciaio" d="M-12-9C-8-13 0-13 8-11L99-1.2C101-.8 101 .6 99 .6L4 2.4-4 5Z"/>
+      <path class="filo-lama" d="M8-6.4 92-.8"/>
+      <circle class="vite" r="4.6"/><path class="taglio-vite" d="M-2.6-2 2.6 2"/>
+    </g>
+  </svg>
+</div>
 <a class="salta" href="#passerella">Vai al progetto</a>
 
 <nav class="campionario" aria-label="Campionario, vai a">
@@ -46,7 +68,7 @@
 </section>
 
 <!-- 2. I moodboard si montano da soli, uno dopo l'altro. Poi i capi sfilano, gli accessori si costruiscono -->
-<section id="passerella" data-vivo="pin 5" aria-label="Moodboard, costruzione e sfilata Raf × Iuter">
+<section id="passerella" data-vivo="pin 3.6" aria-label="Moodboard, costruzione e sfilata Raf × Iuter">
   <div class="sala sc-stage" data-sc-stage>
     <i class="metro"></i>
     <div class="fondale" aria-hidden="true"><svg class="titolo titolo--raf-iuter " viewBox="-4 -4 1804 223" role="img" aria-label="Raf × Iuter"><path style="--i:0" d="M1 0L0 3L0 204L1 207L4 208L39 208L42 207L42 130L43 127L46 126L95 126L104 127L111 130L116 134L120 140L122 149L123 190L127 207L130 208L173 208L174 204L168 197L165 185L165 148L163 134L160 126L156 120L142 109L143 106L156 98L161 92L168 79L170 71L171 53L170 45L167 36L159 22L150 13L141 7L129 2L119 0ZM42 37L46 35L103 35L114 38L123 46L127 53L128 59L128 68L125 78L120 85L113 89L106 91L98 92L45 92L42 89L42 87Z"/><path style="--i:1" d="M270 0L268 3L196 204L196 207L199 208L239 208L241 205L253 169L257 165L329 165L332 166L334 169L345 205L347 208L391 208L391 205L320 2L317 0ZM293 50L295 50L297 53L319 123L319 127L316 130L272 130L267 128L268 122L291 52Z"/><path style="--i:2" d="M568 0L424 0L421 1L421 204L423 208L461 208L464 206L464 124L466 120L555 120L556 118L556 87L555 84L469 84L465 83L464 80L464 38L468 36L567 36L569 33L569 3Z"/><path style="--i:3" d="M669 0L669 3L729 98L730 102L665 205L665 207L668 208L713 208L752 142L756 139L759 141L795 207L799 208L846 208L847 206L781 100L784 93L841 4L842 0L797 0L794 1L760 61L756 65L753 63L724 9L718 0Z"/><path style="--i:4" d="M955 0L953 1L953 206L954 208L993 208L995 207L995 1L993 0Z"/><path style="--i:5" d="M1037 0L1036 3L1036 145L1040 165L1042 172L1049 185L1056 193L1070 203L1087 210L1104 213L1119 214L1142 212L1161 207L1176 199L1187 189L1195 178L1201 163L1203 153L1204 143L1204 1L1201 0L1163 0L1161 1L1160 4L1160 144L1159 151L1156 159L1151 166L1141 173L1128 177L1111 177L1100 174L1094 170L1089 165L1084 158L1080 145L1080 2L1077 0Z"/><path style="--i:6" d="M1231 0L1230 3L1230 32L1232 35L1235 36L1289 36L1293 38L1293 205L1294 207L1297 208L1335 208L1336 205L1336 39L1337 37L1340 36L1395 36L1398 35L1399 33L1399 0Z"/><path style="--i:7" d="M1427 0L1426 3L1426 204L1427 207L1430 208L1583 208L1584 205L1584 173L1582 172L1472 172L1469 171L1468 168L1468 121L1470 117L1566 117L1569 116L1570 114L1570 82L1568 81L1473 81L1470 80L1468 76L1468 38L1472 36L1577 36L1579 32L1579 1L1576 0Z"/><path style="--i:8" d="M1622 0L1621 3L1621 204L1622 207L1625 208L1660 208L1663 207L1663 130L1664 127L1667 126L1716 126L1725 127L1732 130L1737 134L1741 140L1743 149L1744 190L1748 207L1751 208L1794 208L1795 204L1789 197L1786 185L1786 148L1784 134L1781 126L1777 120L1763 109L1764 106L1777 98L1782 92L1789 79L1791 71L1792 53L1791 45L1788 36L1780 22L1771 13L1762 7L1750 2L1740 0ZM1663 37L1667 35L1724 35L1735 38L1744 46L1748 53L1749 59L1749 68L1746 78L1741 85L1734 89L1727 91L1719 92L1666 92L1663 89Z"/></svg></div>
