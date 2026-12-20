@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "erika",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-c",
+        "import os, http.server as h; os.chdir('D:/programmazione/Portfolios/erikacusenzaportfolio/scrollcraft/builds/erika-cusenza'); h.ThreadingHTTPServer.request_queue_size = 128; h.SimpleHTTPRequestHandler.protocol_version = 'HTTP/1.1'; h.ThreadingHTTPServer(('127.0.0.1', 4501), h.SimpleHTTPRequestHandler).serve_forever()"
+      ],
+      "port": 4501
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+[[testa]]<style>
+  .persa { display: grid; grid-template-columns: 58% 1fr; min-height: 100svh; background: #7a1512; color: #fff; overflow: clip; }
+  .persa__testo { align-self: center; padding: 4rem 4vw 4rem var(--sc-gutter); }
+  .persa .scritta { width: min(100%, 78svh); height: auto; }
+  .persa h1 { margin: 2.2rem 0 0; font-size: clamp(2.3rem, 4.6vw, 4.4rem); line-height: 1.02; text-wrap: balance; }
+  .persa p { margin: 1.1rem 0 1.8rem; max-width: 44ch; font-size: 1.125rem; line-height: 1.5; }
+  .persa .tasto { margin: 0 .6rem .6rem 0; }
+  .persa__figura { position: relative; background: #d9cfc6; border-left: 3px dashed #7a1512; }
+  .persa__figura img { position: absolute; left: 46%; bottom: 0; height: 90svh; width: auto; max-width: none; translate: -50% 0; }
+  @media (max-width: 860px) {
+    .persa { grid-template-columns: 1fr; grid-template-rows: auto 58svh; }
+    .persa__testo { padding: 5rem var(--sc-gutter) 2.4rem; }
+    .persa .scritta { width: min(100%, 22rem); }
+    .persa__figura { border-left: 0; border-top: 3px dashed #7a1512; }
+    .persa__figura img { left: 50%; height: auto; width: min(76vw, 24rem); bottom: auto; top: 2rem; }
+  }
+</style>
+<body>
+[[campionario]]
+<main class="persa">
+  <div class="persa__testo">
+    [[numero]]
+    <h1 class="sc-display">Qui si è perso il filo.</h1>
+    <p>Questa pagina non esiste, o ha cambiato indirizzo. Le collezioni sono tutte al loro posto.</p>
+    <a class="tasto" style="--fondo-tasto:#f4e3c8;--testo-tasto:#7a1512" href="index.html">Torna all'inizio</a>
+    <a class="tasto tasto--vuoto" href="index.html#collezioni">Guarda le collezioni</a>
+  </div>
+  <div class="persa__figura">[[figura]]</div>
+</main>
+
+[[piede]]
+</body>
+</html>

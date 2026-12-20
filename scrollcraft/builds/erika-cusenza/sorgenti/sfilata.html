@@ -1,0 +1,105 @@
+[[testa]]<body class="passerella" [[stile]]>
+<a class="salta" href="#passerella">Vai al progetto</a>
+
+[[campionario]]
+<main>
+
+<!-- 1. Il concept -->
+<section id="concept" data-vivo="flow 0">
+  <div class="con">
+    <h1 class="con__titolo">[[titolo]]</h1>
+    <div class="con__copertina">[[copertina]]</div>
+    <div class="con__testo">
+      <h2>[[frase]]</h2>
+      <p>[[concept]]</p>
+    </div>
+    <dl class="etichetta con__scheda">[[fatti]]</dl>
+    [[eroe]]
+  </div>
+</section>
+
+<!-- 2. I moodboard si montano da soli, uno dopo l'altro. Poi i capi sfilano, gli accessori si costruiscono -->
+<!--sfilata-->
+<section id="passerella" data-vivo="pin 5" aria-label="Moodboard, costruzione e sfilata [[nome]]">
+<!--/-->
+<!--officina-->
+<section id="passerella" data-vivo="pin 4.4" aria-label="Moodboard e costruzione [[nome]]">
+<!--/-->
+  <div class="sala sc-stage" data-sc-stage>
+    <i class="metro"></i>
+    <div class="fondale" aria-hidden="true">[[titolo_fondale]]</div>
+    <div class="mondo terra"><div class="cam"><div class="suolo"></div></div></div>
+    <div class="mondo tavolato"><div class="cam">[[tavole]]</div></div>
+    <!--sfilata-->
+    <div class="mondo scena"><div class="cam">
+        [[cast]]
+    </div></div>
+    <section class="atelier" aria-label="Costruzione del modello">
+    <!--/-->
+    <!--officina-->
+    <section class="atelier officina" aria-label="Come nasce">
+    <!--/-->
+      <header><span>[[nome]]</span><span>[[fonte]]</span></header>
+      <div class="prove">[[atelier]]</div>
+      <footer>
+        <div class="sfoglia">
+          <button type="button" data-passo="-1" aria-label="Modello precedente">←</button>
+          <span class="numero"></span>
+          <button type="button" data-passo="1" aria-label="Modello successivo">→</button>
+        </div>
+        <button type="button" class="testo" data-pausa aria-pressed="false">Ferma</button>
+        <button type="button" class="testo" data-libro="[[k]]">Apri tavola</button>
+        <!--sfilata-->
+        <button type="button" class="testo" data-sfila>In passerella ↓</button>
+        <!--/-->
+      </footer>
+    </section>
+    <p class="etichetta dida-tavola" aria-hidden="true"></p>
+    <!--sfilata-->
+    <div class="etichetta ora">
+      <div class="sfoglia">
+        <button type="button" data-passo="-1" aria-label="Uscita precedente">←</button>
+        <span class="numero"></span>
+        <button type="button" data-passo="1" aria-label="Uscita successiva">→</button>
+        <button type="button" class="testo" data-costruisci>Costruzione ↑</button>
+      </div>
+      <p class="ora__look"><b></b><span></span></p>
+      <div class="ora__tasti">
+        <button class="tasto" type="button" data-libro="[[k]]">Sfoglia [[n]] tavole</button>
+        <button class="tasto tasto--vuoto" type="button" data-ferma aria-pressed="false">Ferma</button>
+      </div>
+    </div>
+    <!--/-->
+  </div>
+</section>
+
+<!-- 3. La prossima -->
+<section class="prossima" [[dopo_stile]]>
+  <a href="[[dopo]].html">
+    <span class="prossima__cop">[[dopo_img]]</span>
+    <span class="prossima__testo"><span>Il prossimo progetto</span>[[dopo_titolo]]</span>
+  </a>
+  <p><button class="tasto" type="button" data-libro="[[k]]">Sfoglia le tavole [[nome]]</button> <a class="tasto tasto--vuoto" href="index.html#collezioni">Torna alle collezioni</a></p>
+</section>
+</main>
+
+[[piede]]
+<dialog class="libro" id="libro-[[k]]" aria-labelledby="libro-t">
+  <header><h2 id="libro-t">[[nome]], le tavole</h2><button class="tasto" type="button">Chiudi</button></header>
+  <ul tabindex="0" aria-label="Tavole del progetto, scorri con le frecce">
+[[li]]
+  </ul>
+  <footer><output aria-live="polite">1 di [[n]]</output><div><button class="tasto" type="button">Indietro</button><button class="tasto" type="button">Avanti</button></div></footer>
+</dialog>
+<script src="lenis.min.js"></script>
+<script src="scrollcraft.js"></script>
+<script src="comune.js"></script>
+<!--sfilata-->
+<script src="figurino.js"></script>
+<!--/-->
+<!--officina-->
+<script src="officina.js"></script>
+<!--/-->
+<script src="sfilata.js"></script>
+</body>
+</html>

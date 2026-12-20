@@ -1,0 +1,10 @@
+# originali di Erika: 375 MB, e il repository è pubblico. Servono solo in locale, per rigenerare le immagini
+/Lavori svolti/
+
+# copie pubblicate dal deploy, sul server
+/dist
+/dist-next
+/dist-prev
+/dist-bad
+
+__pycache__/

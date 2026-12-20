@@ -1,0 +1,139 @@
+[[testa]]<body>
+<a class="salta" href="#collezioni">Vai alle collezioni</a>
+
+[[campionario]]
+<main>
+
+<!-- 1. La copertina, con la presentazione -->
+<section id="copertina" data-vivo="pin 1.4">
+  <div class="cop sc-stage" data-sc-stage>
+    <div class="cop__foglio"></div>
+    <h1 class="cop__testata">Erika Cusenza</h1>
+    <div class="cop__ombra"></div>
+    {{viola|cop__modella|Modella ritagliata da una tavola di Erika: gonna viola, top nero e un paio di occhiali da sole più grandi di lei sollevati sopra la testa|fetchpriority="high"}}
+    <div class="cop__chi">
+      <p class="cop__ruolo">Fashion designer, laureanda all'Accademia IUAD di Milano.</p>
+      <p>Vestiti, scarpe, disegno: ci sta dentro da sempre. Viene dalla scuola artistica e ha un'idea fissa: nessun colore è bello da solo, lo diventa accanto a un altro. Vale anche per le forme e per i materiali.</p>
+      <p>Cerca l'eleganza che si porta comoda.</p>
+      <a class="tasto" href="#collezioni">Guarda le collezioni</a>
+    </div>
+    <dl class="etichetta cop__scheda">
+      <div><dt>Disegna</dt><dd>abiti, scarpe, occhiali, accessori</dd></div>
+      <div><dt>Studi</dt><dd>scuola artistica, poi Accademia IUAD, Milano</dd></div>
+      <div><dt>Collezioni</dt><dd>Fil Rouge, Vestella, Water Mover, Lamù, Manenti, Raf × Iuter</dd></div>
+    </dl>
+    {{conchiglia-caramello|cop__conchiglia||}}
+  </div>
+</section>
+
+<!-- 2. Abbinare: due colori, due forme, due materiali. Ogni cambio, una volta partito, finisce da solo -->
+<section id="metodo" data-vivo="pin 4.8" aria-labelledby="metodo-titolo">
+  <div class="met sc-stage" data-sc-stage>
+    <div class="met__solo">
+      <h2 class="frase" id="metodo-titolo">Un colore, da solo, si spegne.</h2>
+      {{conchiglia|oggetto|Custodia a conchiglia beige su fondo beige|}}
+      <p class="parola">Beige</p>
+    </div>
+[[coppie]]
+  </div>
+</section>
+
+<!-- 3. Dalla forma al colore -->
+<section id="disegno" data-vivo="flow 0" aria-labelledby="disegno-titolo">
+  <div class="dis">
+    <div class="dis__testo">
+      <h2 class="sc-display sc-display--lg" id="disegno-titolo">Prima la forma, poi il colore.</h2>
+      <p class="sc-body">La matita decide la linea, il materiale decide se starà comoda.</p>
+    </div>
+    <figure class="dis__scarpa">
+      <div class="dis__sovrapposti">
+        {{alga|linea||}}
+        {{alga|vera|Sneaker in denim con la suola azzurra in schiuma di alghe|}}
+      </div>
+      <figcaption>Manenti, scarpa con materiali innovativi.</figcaption>
+      <button type="button" class="ripeti" data-ripeti="scarpa">Rivedi il colore</button>
+    </figure>
+  </div>
+  <div class="nasce" style="--f:#dcc3ad">
+    <div class="nasce__testo">
+      <h3 class="sc-display sc-display--md">Prima è solo pelle.</h3>
+      <p class="sc-body">Un foglio fatto con gli scarti dell'uva. Sale attorno alla soletta, si chiude piega dopo piega e diventa una ballerina.</p>
+      <button type="button" class="ripeti">Rivedi le pieghe</button>
+      <a href="manenti.html">Come nasce Manenti</a>
+    </div>
+    {{palco ballerina}}
+  </div>
+  <div class="dis">
+    <div class="dis__stivale">
+      <div>
+        {{stivale|sotto|Stivale da donna in pelle d'uva, con il gambale che si stacca lungo una zip orizzontale|}}
+        {{stivale|sopra||}}
+      </div>
+    </div>
+    <div class="dis__comodo">
+      <p class="misura"><span>14,5</span> <small>cm</small></p>
+      <h3 class="sc-display sc-display--md">Elegante e comodo, nello stesso gesto.</h3>
+      <p class="sc-body">Il gambale è alto 34 centimetri. Si apre la zip e ne restano 14,5: stivale di sera, stivaletto per camminare.</p>
+      <button type="button" class="ripeti" data-ripeti="stivale">Rivedi il cambio</button>
+    </div>
+  </div>
+  <div class="nasce nasce--destra" style="--f:#bd95b4">
+    <div class="nasce__testo">
+      <h3 class="sc-display sc-display--md">Poi la forma impara un gesto.</h3>
+      <p class="sc-body">Gli acini di un grappolo diventano cerchi, i cerchi due fasce che si avvolgono da sole attorno alla borraccia.</p>
+      <button type="button" class="ripeti">Rivedi il gesto</button>
+      <a href="water-mover.html">Come nasce Water Mover</a>
+    </div>
+    {{palco portaborraccia}}
+  </div>
+</section>
+
+<!-- 4. Le collezioni: le copertine impilate, i moodboard che girano da soli -->
+<section id="collezioni" class="giro" aria-labelledby="collezioni-titolo">
+  <h2 class="nascosto" id="collezioni-titolo">Le collezioni</h2>
+  <div class="giro__fondi" aria-hidden="true">[[fondi]]</div>
+  <div class="giro__pila" aria-label="Copertine">
+[[buste]]
+  </div>
+  <div class="giro__viste">
+[[viste]]
+  </div>
+  <div class="giro__comandi">
+    <button type="button" data-va="-1" aria-label="Collezione precedente"><svg viewBox="0 0 20 20"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+    <button type="button" data-ferma aria-pressed="false" aria-label="Ferma lo scorrimento"><svg viewBox="0 0 20 20"><path class="ferma" d="M7 4.5v11M13 4.5v11"/><path class="riparti" d="M7 4.5 15 10l-8 5.5z"/></svg></button>
+    <button type="button" data-va="1" aria-label="Collezione successiva"><svg viewBox="0 0 20 20"><path d="m7.5 4 6 6-6 6"/></svg></button>
+  </div>
+</section>
+
+<!-- 5. La scheda contatti, con tutte le uscite alle spalle -->
+<section id="contatti" data-vivo="pin 1.25" aria-labelledby="contatti-titolo">
+  <div class="fin sc-stage" data-sc-stage>
+    <div class="fin__teli"><i style="background:#a0bdd8"></i><i style="background:#141113"></i><i style="background:#c38248"></i><i style="background:#1433c4"></i><i style="background:#561a26"></i><i style="background:#bd95b4"></i></div>
+    <div class="fin__cast">
+[[cast]]
+    </div>
+    <div class="cartellino">
+      <div>
+        <h2 id="contatti-titolo">Erika Cusenza</h2>
+        <p>Fashion designer, laureanda all'Accademia IUAD. Il prossimo abbinamento può essere con te.</p>
+      </div>
+      <dl>
+        <!-- CONTATTI, UNICO PUNTO DA COMPILARE. Per esempio:
+             <dd><a href="mailto:indirizzo@esempio.it">indirizzo@esempio.it</a></dd> -->
+        <div><dt>Email</dt><dd class="vuoto">[inserire email]</dd></div>
+        <div><dt>Instagram</dt><dd class="vuoto">[inserire profilo]</dd></div>
+        <div><dt>Città</dt><dd>Milano</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+[[piede]]
+<script src="lenis.min.js"></script>
+<script src="scrollcraft.js"></script>
+<script src="comune.js"></script>
+<script src="officina.js"></script>
+<script src="home.js"></script>
+</body>
+</html>
