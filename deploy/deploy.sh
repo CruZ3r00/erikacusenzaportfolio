@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 # Aggiorna il portfolio sul server: pull da GitHub, copia accanto al sito online, scambio, config nginx.
-# Uso, sul server:  bash /var/www/erika-cusenza/deploy/deploy.sh
+# Uso, sul server:  bash /var/www/erikacusenzaportfolio/deploy/deploy.sh
 # Il sito è già pronto nel repository: non servono Node, Python o build.
 #
 # Prima volta (una sola). Il DNS è a posto: erika-cusenza.comfortables.eu risponde già con l'IP del server.
-#   1. sudo mkdir -p /var/www/erika-cusenza && sudo chown "$USER": /var/www/erika-cusenza
-#      git clone https://github.com/CruZ3r00/erikacusenzaportfolio.git /var/www/erika-cusenza
-#   2. bash /var/www/erika-cusenza/deploy/deploy.sh
+#   1. sudo mkdir -p /var/www/erikacusenzaportfolio && sudo chown "$USER": /var/www/erikacusenzaportfolio
+#      git clone https://github.com/CruZ3r00/erikacusenzaportfolio.git /var/www/erikacusenzaportfolio
+#   2. bash /var/www/erikacusenzaportfolio/deploy/deploy.sh
 #   3. sudo certbot certonly --nginx -d erika-cusenza.comfortables.eu --deploy-hook "systemctl reload nginx"
-#   4. sudo cp /var/www/erika-cusenza/deploy/nginx/erika-cusenza.comfortables.eu.conf /etc/nginx/sites-available/
+#   4. sudo cp /var/www/erikacusenzaportfolio/deploy/nginx/erika-cusenza.comfortables.eu.conf /etc/nginx/sites-available/
 #      sudo ln -s /etc/nginx/sites-available/erika-cusenza.comfortables.eu.conf /etc/nginx/sites-enabled/
 #      sudo nginx -t && sudo systemctl reload nginx
 #
-# Tornare alla versione prima:  cd /var/www/erika-cusenza && mv dist dist-bad && mv dist-prev dist
+# Tornare alla versione prima:  cd /var/www/erikacusenzaportfolio && mv dist dist-bad && mv dist-prev dist
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
