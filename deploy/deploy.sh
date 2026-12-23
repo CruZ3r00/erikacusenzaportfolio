@@ -13,6 +13,7 @@
 #      sudo nginx -t && sudo systemctl reload nginx
 #
 # Tornare alla versione prima:  cd /var/www/erikacusenzaportfolio && mv dist dist-bad && mv dist-prev dist
+# Togliere il sito da internet:  bash /var/www/erikacusenzaportfolio/deploy/undeploy.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

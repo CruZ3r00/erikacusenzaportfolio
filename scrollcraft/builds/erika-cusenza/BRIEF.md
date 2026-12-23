@@ -226,4 +226,4 @@ Richiesta del committente: anche scorrendo a tutta velocità si deve vedere tutt
 
 ## Pubblicazione
 
-Il sito va su `erika-cusenza.comfortables.eu` con `deploy/deploy.sh`, lanciato sul server: i passi della prima volta sono in cima al file. Online finiscono solo pagine, CSS, JS, `assets`, `fonts` e `licenze`. La 404 nasce da `sorgenti/404.html` con `genera.py` e usa percorsi dalla radice, perché nginx la mostra a qualunque indirizzo. Gli originali in `Lavori svolti` restano fuori da git: il repository è pubblico.
+Il sito va su `erika-cusenza.comfortables.eu` con `deploy/deploy.sh`, lanciato sul server: i passi della prima volta sono in cima al file. `deploy/undeploy.sh` lo toglie da internet: spegne il sito in nginx e chiede se cancellare anche certificato e cartella. Online finiscono solo pagine, CSS, JS, `assets`, `fonts` e `licenze`. La 404 nasce da `sorgenti/404.html` con `genera.py` e usa percorsi dalla radice, perché nginx la mostra a qualunque indirizzo. Gli originali in `Lavori svolti` restano fuori da git: il repository è pubblico.
